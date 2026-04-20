@@ -4,6 +4,7 @@ import plotly.express as px
 
 # Daten laden (...wieder der Restaurant-Datensatz...)
 df = sns.load_dataset("tips")
+df.to_csv("restaurant.csv", index=False)
 
 df = df.rename(columns={
     "total_bill": "Gesamtbetrag",
@@ -63,7 +64,7 @@ st.title("Dashboard: Trinkgeld im Restaurant")
 
 st.subheader("Kennzahlen")
 
-col1, col2, col3 = st.columns(3)
+col1, col2, col3 = st.columns(3, border=True)
 col1.metric("Gesamtbetrag", f"{gefiltert['Gesamtbetrag'].sum():.2f}")
 col2.metric("Trinkgeld gesamt", f"{gefiltert['Trinkgeld'].sum():.2f}")
 col3.metric("Durchschnittliches Trinkgeld", f"{gefiltert['Trinkgeld'].mean():.2f}")
@@ -90,7 +91,7 @@ with col1:
         template="simple_white",
         legend_title="Geschlecht"
     )
-    st.plotly_chart(fig1, use_container_width=True)
+    st.plotly_chart(fig1, width='content')
 
 with col2:
     mittelwerte = (
@@ -104,7 +105,7 @@ with col2:
         y="mean",
         color="Geschlecht",
         title="Durchschnittliches Trinkgeld",
-        error_y="std",  # 👈 this is the key line
+        error_y="std",
         color_discrete_map={
             "männlich": "red",
             "weiblich": "darkgray"
@@ -116,7 +117,7 @@ with col2:
         xaxis_title="Geschlecht",
         yaxis_title="Durchschnittliches Trinkgeld"
     )
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width='content')
 
 
 with st.expander("Daten anzeigen"):

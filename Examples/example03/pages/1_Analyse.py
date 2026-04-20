@@ -62,7 +62,7 @@ with col1:
     )
     fig1.update_traces(marker=dict(size=10, opacity=0.7))
     fig1.update_layout(template="simple_white")
-    st.plotly_chart(fig1, use_container_width=True)
+    st.plotly_chart(fig1, width='content')
 
 with col2:
     mittelwerte = (
@@ -82,6 +82,5 @@ with col2:
         title="Durchschnittliches Trinkgeld"
     )
     fig2.update_layout(template="simple_white", showlegend=False)
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width='content')
 
-st.map(gefiltert)
